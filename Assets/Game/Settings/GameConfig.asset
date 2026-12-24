@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2722207d3cd24db8b3a2bba20b92df3, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: Game::DungeonShooter.GameConfig
+  mapSize: 61
+  seed: 0
+  wallPrefab: {fileID: 6606631511921431769, guid: a5ef96a7201fb43259090d6eb99cc626, type: 3}
+  floorPrefab: {fileID: 3493395371942300640, guid: 5202ef65c2219484d9d6216092d65fba, type: 3}
+  wallSharedMaterial: {fileID: 2100000, guid: b8aba74c0deea47f3b9ff8ff655da82d, type: 2}
+  rockMaterial: {fileID: 2100000, guid: 6d2e6f73750874507bdc315045fed78c, type: 2}
+  blockingProps:
+  - {fileID: 213884454260181678, guid: f5c46bc2aeb5e47cfa6cf86b2c2b0ffe, type: 3}
+  - {fileID: 7956556852296482334, guid: e4e766768e2eb49d9b818ec893419531, type: 3}
+  - {fileID: 3262824496834318676, guid: 38922c1abd082491b98e05c2295cf7d2, type: 3}
+  - {fileID: 2719439280997120628, guid: 6c67b47e7e72343bea7cc5d4126e9d7d, type: 3}
+  - {fileID: 4259015758779394657, guid: f346f2eedebac44269d6fabae1d26a9b, type: 3}
+  - {fileID: 4341417454845391133, guid: 446c6c1c9a49848d99d0860d3e96602d, type: 3}
+  - {fileID: 2162534223242436657, guid: 1440387c114394d88b7f76cb423f4aff, type: 3}
+  - {fileID: 8616417823008839107, guid: 8fb03f98d6bde4e43abed1167c1a775a, type: 3}
+  - {fileID: 7329831233862735088, guid: 77fd86d07f75d44bb8265869b50411d4, type: 3}
+  decalProps:
+  - {fileID: 648246786166543590, guid: 705e7800c3cce4e73841b0c6ab662806, type: 3}
+  - {fileID: 7144049816026044984, guid: b022bed857ece492189198d8e17a6ded, type: 3}
+  - {fileID: 4823322855261656373, guid: 01a3dc7db9993435d95a18c9ab4b128a, type: 3}
+  - {fileID: 1270794952960615485, guid: e0a0103bc273c4f018ca4d5c9a62d994, type: 3}
+  wallTopProps:
+  - {fileID: 7007240343872647469, guid: efb05e693c3f442e78746fd7f8507378, type: 3}
+  - {fileID: 3508366944669396925, guid: c81989b248bdf4f48924053674f59a09, type: 3}
+  - {fileID: 558720425643549041, guid: cecf8c51e206743f28bc5d807b5abcd8, type: 3}
+  - {fileID: 559563534505419687, guid: 33293a3c65425478e9cb843c0a4a7723, type: 3}
+  - {fileID: 7161561358969175520, guid: 024505ee094e84840957949a2c225fed, type: 3}
+  wallFaceProps:
+  - {fileID: 3339848088325179163, guid: ef3d59db2e84b47cbacbb5ec1213ad18, type: 3}
+  - {fileID: 5859393913957812997, guid: 4d1b16f07df704f1697a9b86c121dacf, type: 3}
+  - {fileID: 4717052440455231712, guid: 11bb3786466da42f4a5df775ba802d40, type: 3}
+  - {fileID: 6382131960601549859, guid: 87caf835f4f494bf79df80910aa5a8b6, type: 3}
+  playerPrefab: {fileID: 4741204183148467206, guid: a14e19f924ac4478b9a29cf67a66f9a9, type: 3}
+  chaserPrefab: {fileID: 8760104406912338972, guid: 1a6b59d8dcaba47d58950fadebfe46e0, type: 3}
+  fastPrefab: {fileID: 7287339723200586268, guid: 18f9d9691c1774d92a7f159b30f5abd0, type: 3}
+  shooterPrefab: {fileID: 2998432921163184523, guid: 67d76d39674784412964859bb19df83e, type: 3}
+  turretPrefab: {fileID: 8649626954568961735, guid: 51333cd78d3ab4a89a71c90345525952, type: 3}
+  bossPrefab: {fileID: 5391998889372448615, guid: e5bc77be03ff8420ea30c3a7c7b7158d, type: 3}
+  playerBulletPrefab: {fileID: 4138048668853766649, guid: cbd199810628946eaad20fcffce0e0f6, type: 3}
+  enemyBulletPrefab: {fileID: 8227498497714622231, guid: 7db675f2b51404587a1bf39715c81a36, type: 3}
+  pickupPrefabs:
+  - {fileID: 5747095029649391272, guid: c41734681a27a4d3fa55603ef94d6ac1, type: 3}
+  - {fileID: 6608149215821048651, guid: 381bc836cc24a41c483e94358ed97a30, type: 3}
+  - {fileID: 3624550646742826493, guid: b8a808a399eab4d5fb32de74e99a4a9e, type: 3}
+  pickupDropChance: 0.06
+  startSpawnInterval: 1.6
+  difficultyHeadStart: 40
+  minSpawnInterval: 0.12
+  spawnIntervalHalfLife: 90
+  startMaxAlive: 12
+  maxAliveGrowthPerMinute: 18
+  maxAliveCap: 150
+  fastUnlockTime: 20
+  shooterUnlockTime: 45
+  turretInterval: 20
+  turretMinDistance: 12
+  turretMaxDistance: 20
+  turretAuraRadius: 10
+  turretAuraSpeedBonus: 0.35
+  turretSpawnBonus: 0.25
+  consolePrefab: {fileID: 7683087650436635088, guid: 07e10cce33e45400d88c3143bbf9a962, type: 3}
+  consoleCount: 2
+  consoleRespawnDelay: 15
+  consoleMinDistance: 14
+  consoleMaxDistance: 34
+  bossInterval: 180
+  explosionPrefab: {fileID: 4353420911426947000, guid: 6428369cc9fa04415a47fa8249aa45b8, type: 3}
+  scorchPrefab: {fileID: 5939050132566109005, guid: 236f4b71eb36445cf80beb5a8063fd32, type: 3}
+  maxScorchMarks: 200

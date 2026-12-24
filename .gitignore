@@ -1,0 +1,8 @@
+/*
+!/.gitignore
+!/Assets/
+!/Packages/
+!/ProjectSettings/
+!/README.md
+**/.DS_Store
+Assets/Resources/PerformanceTestRun*.json*
