@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04d5ff98d227044e9a89a1fe72c21879, type: 3}
   m_Name: OptimizationSettings
   m_EditorClassIdentifier: Game::DungeonShooter.OptimizationSettings
-  cacheComponents: 0
-  allocFreeUI: 0
-  simplePhysics: 0
-  usePooling: 0
-  pathfinder: 0
-  optimizedAStar: 0
-  usePathCache: 0
-  precomputedPatterns: 0
-  staticWalls: 0
+  cacheComponents: 1
+  allocFreeUI: 1
+  simplePhysics: 1
+  usePooling: 1
+  pathfinder: 1
+  optimizedAStar: 1
+  usePathCache: 1
+  precomputedPatterns: 1
+  staticWalls: 1
   leakMode: 0
