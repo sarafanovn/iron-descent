@@ -105,6 +105,8 @@ namespace DungeonShooter
             if (gm != null && Array.IndexOf(Environment.GetCommandLineArgs(), "-moipView") >= 0)
             {
                 Time.timeScale = 0f;
+                // Титульная панель исчезает за 0,6 с реального времени независимо от частоты кадров.
+                yield return new WaitForSecondsRealtime(1f);
                 Directory.CreateDirectory(Path.GetDirectoryName(output));
                 for (int n = 0; n < 2; n++)
                 {
