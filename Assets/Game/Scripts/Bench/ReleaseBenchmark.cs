@@ -192,9 +192,9 @@ namespace DungeonShooter
                 Array.Sort(intervals, 0, samples);
                 var p95 = intervals[(int)Math.Ceiling(samples * 0.95) - 1];
                 var p99 = intervals[(int)Math.Ceiling(samples * 0.99) - 1];
-                File.WriteAllText(output + ".tmp", header + ",p95_ms,p99_ms\n" +
+                File.WriteAllText(output + ".tmp", header + ",p95_ms,p99_ms,floor_chunks\n" +
                     string.Join(",", Array.ConvertAll(row, x => Convert.ToString(x, CultureInfo.InvariantCulture))) +
-                    FormattableString.Invariant($",{p95:R},{p99:R}\n"));
+                    FormattableString.Invariant($",{p95:R},{p99:R},{gm.Builder.FloorChunksCount}\n"));
                 File.Move(output + ".tmp", output);
                 Application.Quit(0);
             }

@@ -22,3 +22,4 @@ MonoBehaviour:
   precomputedPatterns: 1
   staticWalls: 1
   leakMode: 0
+  chunkFloor: 1

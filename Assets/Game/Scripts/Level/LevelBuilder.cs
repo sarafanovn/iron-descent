@@ -12,11 +12,14 @@ namespace DungeonShooter
         const int OuterMargin = 20;
         readonly List<Material> wallMaterials = new List<Material>();
         Mesh rockMesh;
+        readonly List<Mesh> floorMeshes = new();
+        public int FloorChunksCount => floorMeshes.Count;
 
         void OnDestroy()
         {
             foreach (var material in wallMaterials) Destroy(material);
             if (rockMesh != null) Destroy(rockMesh);
+            foreach (var mesh in floorMeshes) Destroy(mesh);
         }
 
         public int WallCount { get; private set; }
@@ -29,6 +32,7 @@ namespace DungeonShooter
         {
             Root = new GameObject("Level").transform;
             var floors = Child("Floor");
+            var chunks = s.chunkFloor ? new FloorChunks(cfg.floorPrefab) : null;
             var walls = Child("Walls");
             var props = Child("Props");
             var tintRng = new System.Random(g.Width);
@@ -44,7 +48,8 @@ namespace DungeonShooter
                 var pos = LevelGrid.CellToWorld(c);
                 if (g.IsWalkable(c) || propCells.Contains(c))
                 {
-                    Instantiate(cfg.floorPrefab, pos, Quaternion.identity, floors);
+                    if (chunks == null) Instantiate(cfg.floorPrefab, pos, Quaternion.identity, floors);
+                    else chunks.Add(c, pos);
                     FloorCount++;
                 }
                 else if (HasWalkableNeighbour(g, c))
@@ -102,12 +107,13 @@ namespace DungeonShooter
                 PropCount++;
             }
 
+            chunks?.Build(floors, floorMeshes);
             BuildRock(g, propCells, cfg.rockMaterial);
 
             if (s.staticWalls)
             {
                 StaticBatchingUtility.Combine(walls.gameObject);
-                StaticBatchingUtility.Combine(floors.gameObject);
+                if (chunks == null) StaticBatchingUtility.Combine(floors.gameObject);
                 foreach (var renderer in walls.GetComponentsInChildren<Renderer>())
                     if (renderer.isPartOfStaticBatch) BatchedWallCount++;
             }

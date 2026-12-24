@@ -22,6 +22,8 @@ namespace DungeonShooter
         public bool precomputedPatterns;
         [Header("ЛР 1, 3")]
         public bool staticWalls;
+        [Header("Курсовой проект")]
+        public bool chunkFloor;
         [Header("ЛР 5")]
         public bool leakMode = true;
 

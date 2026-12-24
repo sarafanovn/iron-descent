@@ -20,6 +20,7 @@ namespace DungeonShooter.EditorTools
             s.cacheComponents = s.allocFreeUI = s.simplePhysics = s.usePooling = s.optimizedAStar =
                 s.usePathCache = s.precomputedPatterns = s.staticWalls = enabled;
             s.pathfinder = enabled ? PathfinderType.AStar : PathfinderType.Dijkstra;
+            s.chunkFloor = enabled;
             s.leakMode = false;
             EditorUtility.SetDirty(s);
             AssetDatabase.SaveAssetIfDirty(s);
