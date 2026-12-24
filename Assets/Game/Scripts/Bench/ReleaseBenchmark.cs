@@ -9,7 +9,6 @@ using Unity.Profiling.Memory;
 using Unity.Profiling.LowLevel.Unsafe;
 using UnityEngine;
 using UnityEngine.Profiling;
-using UnityEngine.SceneManagement;
 
 namespace DungeonShooter
 {
@@ -96,8 +95,7 @@ namespace DungeonShooter
             UnityEngine.Random.InitState(Seed);
             GameManager.TitleShown = true;
             loadStart = Time.realtimeSinceStartupAsDouble;
-            Sfx.Preload();
-            yield return SceneManager.LoadSceneAsync(SceneFlow.Game);
+            yield return SceneFlow.LoadGameAsync();
             yield return null;
             gm = GameManager.Instance;
             loadTime = Time.realtimeSinceStartupAsDouble - loadStart;

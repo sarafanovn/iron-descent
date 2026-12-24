@@ -29,7 +29,7 @@ namespace DungeonShooter
         public Button streaming;
         public Button quit;
 
-        [Tooltip("Минимальное время показа экрана загрузки, с (чтобы прогресс-бар был виден даже на быстрой машине)")]
+        [Tooltip("Минимальное время показа экрана загрузки стендов, с (чтобы прогресс-бар был виден даже на быстрой машине)")]
         public float minLoadingTime = 0.8f;
 
         bool onTitle = true;
@@ -120,9 +120,8 @@ namespace DungeonShooter
             loadingText.text = $"Загрузка {label}   0%";
             loading.SetActive(true);
             yield return null;
-            if (scene == SceneFlow.Game) Sfx.Preload();   // lazy loading звуков заранее, пока идёт загрузка сцены
-
-            var op = SceneManager.LoadSceneAsync(scene);
+            bool game = scene == SceneFlow.Game;
+            var op = game ? SceneFlow.LoadGameAsync() : SceneManager.LoadSceneAsync(scene);
             op.allowSceneActivation = false;
             float t = 0f;
             while (true)
@@ -131,7 +130,7 @@ namespace DungeonShooter
                 float real = Mathf.Clamp01(op.progress / 0.9f);          // 0.9 — сцена загружена, ждёт активации
                 SetProgress(real);
                 loadingText.text = "Загрузка " + label + "   " + Mathf.FloorToInt(real * 100f) + "%";
-                if (real >= 1f && t >= minLoadingTime) break;
+                if (real >= 1f && (game || t >= minLoadingTime)) break;
                 yield return null;
             }
             yield return null;

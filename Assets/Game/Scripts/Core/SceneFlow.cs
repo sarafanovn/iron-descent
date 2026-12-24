@@ -14,6 +14,25 @@ namespace DungeonShooter
         public const string Streaming = "AssetStreamTest";
         public static bool OpenBenchmarksOnReturn { get; private set; }
 
+        // Повышенный бюджет интеграции ассетов нужен только при переходе из меню.
+        public static AsyncOperation LoadGameAsync()
+        {
+            var old = Application.backgroundLoadingPriority;
+            Application.backgroundLoadingPriority = ThreadPriority.High;
+            try
+            {
+                Sfx.Preload();
+                var load = SceneManager.LoadSceneAsync(Game);
+                load.completed += _ => Application.backgroundLoadingPriority = old;
+                return load;
+            }
+            catch
+            {
+                Application.backgroundLoadingPriority = old;
+                throw;
+            }
+        }
+
         public static void ToMenu() => LoadMenu(false);
 
         public static void ToBenchmarks() => LoadMenu(true);
